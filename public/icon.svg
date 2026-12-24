@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AJ139 V2 MC Studio">
+  <defs>
+    <linearGradient id="bgGrad" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20232B" />
+      <stop offset="100%" stop-color="#0D0E12" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="16" y1="16" x2="496" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5531F" stop-opacity="0.85" />
+      <stop offset="45%" stop-color="#353A46" />
+      <stop offset="100%" stop-color="#E5531F" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="shellGrad" x1="256" y1="86" x2="256" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#343944" />
+      <stop offset="50%" stop-color="#22252D" />
+      <stop offset="100%" stop-color="#16181D" />
+    </linearGradient>
+    <linearGradient id="wheelGrad" x1="256" y1="126" x2="256" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF834D" />
+      <stop offset="100%" stop-color="#E5531F" />
+    </linearGradient>
+    <radialGradient id="rgbGlow" cx="256" cy="366" r="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5531F" stop-opacity="0.55" />
+      <stop offset="60%" stop-color="#E5531F" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#E5531F" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="wheelGlow" cx="256" cy="160" r="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5531F" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#E5531F" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Chassis Badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" stroke="url(#rimGrad)" stroke-width="8" />
+
+  <!-- Subtle Calibration Hairlines -->
+  <g stroke="#343946" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <line x1="256" y1="44" x2="256" y2="68" />
+    <line x1="256" y1="444" x2="256" y2="468" />
+    <line x1="48" y1="256" x2="78" y2="256" />
+    <line x1="434" y1="256" x2="464" y2="256" />
+  </g>
+
+  <!-- Ambient Vermilion Underglow -->
+  <circle cx="256" cy="366" r="144" fill="url(#rgbGlow)" />
+  <circle cx="256" cy="160" r="82" fill="url(#wheelGlow)" />
+
+  <!-- Sculpted AJ139 V2 MC Silhouette (tapered nose, contoured waist, flared palm) -->
+  <path
+    d="M256 88
+       C204 88, 174 110, 166 164
+       L158 214
+       C154 240, 150 264, 152 296
+       C156 368, 198 422, 256 422
+       C314 422, 356 368, 360 296
+       C362 264, 358 240, 354 214
+       L346 164
+       C338 110, 308 88, 256 88 Z"
+    fill="url(#shellGrad)"
+    stroke="#F2F4F7"
+    stroke-width="14"
+    stroke-linejoin="round"
+  />
+
+  <!-- Left Thumb Side Buttons -->
+  <rect x="132" y="194" width="13" height="36" rx="6" fill="#E5531F" />
+  <rect x="132" y="238" width="13" height="32" rx="6" fill="#9AA1AE" />
+
+  <!-- Primary Click Paddles T-Seam (clean intersection) -->
+  <path
+    d="M160 218 Q256 234 352 218"
+    fill="none"
+    stroke="#464C59"
+    stroke-width="9"
+    stroke-linecap="round"
+  />
+  <path d="M256 94 V224" stroke="#F2F4F7" stroke-width="10" stroke-linecap="round" />
+
+  <!-- Precision Vermilion Scroll Wheel -->
+  <rect x="235" y="126" width="42" height="70" rx="20" fill="url(#wheelGrad)" stroke="#141518" stroke-width="6" />
+  <g stroke="#FFE0D1" stroke-width="3.5" stroke-linecap="round" opacity="0.9">
+    <line x1="246" y1="147" x2="266" y2="147" />
+    <line x1="246" y1="161" x2="266" y2="161" />
+    <line x1="246" y1="175" x2="266" y2="175" />
+  </g>
+
+  <!-- DPI Stage Indicator -->
+  <rect x="249" y="242" width="14" height="22" rx="7" fill="#F2F4F7" />
+
+  <!-- Single Clean Rear RGB Light Strip -->
+  <path
+    d="M192 346 C210 382, 232 396, 256 396 C280 396, 302 382, 320 346"
+    fill="none"
+    stroke="#E5531F"
+    stroke-width="13"
+    stroke-linecap="round"
+  />
+  <path
+    d="M194 348 C211 382, 232 396, 256 396 C280 396, 301 382, 318 348"
+    fill="none"
+    stroke="#FF9A6E"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    opacity="0.85"
+  />
+</svg>

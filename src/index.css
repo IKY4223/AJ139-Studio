@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Clean light hardware console tokens — neutral cool slate, AA >= 4.5:1 */
+    --surface-canvas: #F3F4F6;
+    --surface-sidebar: #E8EAEE;
+    --surface-panel: #FFFFFF;
+    --surface-subtle: #EDEFF3;
+    --surface-recessed: #E2E5EB;
+    --border-hairline: #D4D7DF;
+    --border-strong: #B5BAC6;
+    --text-primary: #14161A;
+    --text-secondary: #434752;
+    --text-muted: #5A606D;
+
+    --accent: #C84318;
+    --accent-hover: #AA3712;
+    --accent-ink: #FFFFFF;
+    --accent-tint: rgba(200, 67, 24, 0.10);
+    --accent-border: rgba(200, 67, 24, 0.45);
+
+    --ok: #2D7A4D;
+    --ok-text: #1F5F3A;
+    --ok-bg: rgba(45, 122, 77, 0.10);
+    --ok-border: rgba(45, 122, 77, 0.38);
+
+    --warn: #A86C0A;
+    --warn-text: #7C4F04;
+    --warn-bg: rgba(168, 108, 10, 0.10);
+    --warn-border: rgba(168, 108, 10, 0.4);
+
+    --err: #B82E2E;
+    --err-text: #8B2020;
+    --err-bg: rgba(184, 46, 46, 0.10);
+    --err-border: rgba(184, 46, 46, 0.4);
+
+    --stage-gradient: radial-gradient(circle, #FFFFFF 0%, #E7EAF0 72%);
+    --focus-ring: #C84318;
+  }
+
+  .dark {
+    /* Charcoal hardware studio tokens from mockup — AA >= 4.5:1 */
+    --surface-canvas: #141518;
+    --surface-sidebar: #0D0E10;
+    --surface-panel: #1C1E22;
+    --surface-subtle: #24272C;
+    --surface-recessed: #0D0E10;
+    --border-hairline: #2C2F35;
+    --border-strong: #43474F;
+    --text-primary: #E8E9EB;
+    --text-secondary: #B8BCC4;
+    --text-muted: #9398A2;
+
+    --accent: #E5531F;
+    --accent-hover: #F26532;
+    --accent-ink: #FFFFFF;
+    --accent-tint: rgba(229, 83, 31, 0.15);
+    --accent-border: rgba(229, 83, 31, 0.52);
+
+    --ok: #35B866;
+    --ok-text: #6AD892;
+    --ok-bg: rgba(53, 184, 102, 0.13);
+    --ok-border: rgba(53, 184, 102, 0.4);
+
+    --warn: #E6B422;
+    --warn-text: #F2CC5C;
+    --warn-bg: rgba(230, 180, 34, 0.13);
+    --warn-border: rgba(230, 180, 34, 0.4);
+
+    --err: #E05C5C;
+    --err-text: #F59A9A;
+    --err-bg: rgba(224, 92, 92, 0.14);
+    --err-border: rgba(224, 92, 92, 0.42);
+
+    --stage-gradient: radial-gradient(circle, #262930 0%, #141518 70%);
+    --focus-ring: #F26532;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Universal keyboard-accessible focus state */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  tr[tabindex]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile industrial slider */
+input[type="range"].hw-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-hairline);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].hw-slider:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+input[type="range"].hw-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--accent);
+  border: 2px solid var(--surface-panel);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+  cursor: grab;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+input[type="range"].hw-slider::-webkit-slider-thumb:hover {
+  background: var(--accent-hover);
+  transform: scale(1.06);
+}
+
+input[type="range"].hw-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+input[type="range"].hw-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--accent);
+  border: 2px solid var(--surface-panel);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+  cursor: grab;
+}
+
+/* Primary action button */
+.hw-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+  transition: background-color 140ms ease, transform 90ms ease;
+}
+.hw-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+.hw-btn-primary:active {
+  transform: translateY(1px);
+}
+.hw-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Secondary tactile button */
+.hw-btn-surface {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.hw-btn-surface:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--accent);
+}
+.hw-btn-surface:active {
+  transform: translateY(1px);
+}
+
+/* Single-elevation surface panel */
+.hw-panel {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Borderless recessed tonal plane (avoids card-in-card nesting) */
+.hw-subtle {
+  background-color: var(--surface-subtle);
+}
+
+/* Clean typographic segmented control */
+.hw-segment {
+  background-color: var(--surface-recessed);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Studio product photo radial edge fade */
+.mouse-photo-mask-dark {
+  -webkit-mask-image: radial-gradient(ellipse 46% 58% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.45) 70%, transparent 94%);
+  mask-image: radial-gradient(ellipse 46% 58% at 50% 50%, #000 44%, rgba(0, 0, 0, 0.45) 70%, transparent 94%);
+}
+
+.mouse-photo-mask-light {
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 50%, #000 50%, rgba(0, 0, 0, 0.4) 76%, transparent 96%);
+  mask-image: radial-gradient(ellipse 50% 62% at 50% 50%, #000 50%, rgba(0, 0, 0, 0.4) 76%, transparent 96%);
+}
+
+@keyframes rgbBreath {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes rgbStrobe {
+  0%, 49% { opacity: 0.95; }
+  50%, 100% { opacity: 0.14; }
+}
+
+.animate-rgb-breath {
+  animation: rgbBreath 2.6s ease-in-out infinite;
+}
+
+.animate-rgb-strobe {
+  animation: rgbStrobe 0.8s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}

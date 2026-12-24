@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AJ139 V2 MC Studio — Конфигуратор и WebHID-драйвер</title>
+    <meta
+      name="description"
+      content="Локальный WebHID-конфигуратор, карта памяти 65 байт, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC без облака и API."
+    />
+    <meta name="theme-color" content="#141518" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AJ139 Studio" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- OpenGraph & Twitter Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AJ139 V2 MC Studio" />
+    <meta property="og:title" content="AJ139 V2 MC Studio — Конфигуратор и WebHID-драйвер" />
+    <meta
+      property="og:description"
+      content="Локальный WebHID-конфигуратор, карта памяти 65 байт, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC."
+    />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AJ139 V2 MC Studio — Конфигуратор и WebHID-драйвер" />
+    <meta
+      name="twitter:description"
+      content="Локальный WebHID-конфигуратор, карта памяти 65 байт, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC."
+    />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AJ139 V2 MC Studio",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 10, Windows 11, Chromium",
+        "description": "Free unofficial local WebHID configurator, 65-byte report inspector, latency benchmark tool, and PowerShell/C# driver generator for the AJAZZ AJ139 V2 MC gaming mouse.",
+        "softwareVersion": "1.0.0",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--surface-canvas)] text-[var(--text-primary)] antialiased selection:bg-[#E5531F]/30 selection:text-white">
+    <div id="root"></div>
+
+    <div
+      id="boot-fallback"
+      hidden
+      style="position:fixed;inset:0;z-index:9999;overflow:auto;background:#141518;color:#E8E9EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:24px;display:none;align-items:center;justify-content:center;"
+    >
+      <div style="max-width:600px;width:100%;background:#1C1E22;border:1px solid #2C2F35;border-radius:8px;padding:24px;line-height:1.55;">
+        <div style="font-size:12px;font-family:monospace;color:#E5531F;margin-bottom:6px;">
+          AJ139 V2 MC Studio · Startup Diagnostics
+        </div>
+        <h1 style="margin:0 0 10px;font-size:20px;font-weight:600;color:#E8E9EB;">
+          Нельзя открыть исходный index.html напрямую с диска (file://)
+        </h1>
+        <p id="boot-reason" style="margin:0 0 14px;font-size:14px;color:#B8BCC4;">
+          Браузер не запускает TypeScript/React-модули напрямую через <code>file://</code> и блокирует WebHID вне <code>http://localhost</code> или <code>https://</code>.
+        </p>
+        <div style="background:#0D0E10;border:1px solid #2C2F35;border-radius:6px;padding:14px;margin-bottom:14px;font-size:13px;">
+          <div style="font-weight:600;margin-bottom:8px;color:#E8E9EB;">Как запустить локально (Windows / macOS / Linux):</div>
+          <ol style="margin:0;padding-left:18px;color:#B8BCC4;">
+            <li style="margin-bottom:6px;">Откройте терминал в папке проекта и установите зависимости: <code style="color:#E8E9EB;">npm install</code></li>
+            <li style="margin-bottom:6px;">Запустите локальный сервер: <code style="color:#E8E9EB;">npm run dev</code></li>
+            <li>Откройте <code style="color:#E5531F;">http://localhost:3000</code> в Chrome или Edge.</li>
+          </ol>
+        </div>
+        <p style="margin:0;font-size:12px;color:#9398A2;">
+          EN: Opening raw <code>index.html</code> via <code>file://</code> is blocked by browser module/WebHID security rules. Run <code>npm install &amp;&amp; npm run dev</code> (or <code>npm run build &amp;&amp; npm start</code>) and open <code>http://localhost:3000</code> in Chrome/Edge.
+        </p>
+      </div>
+    </div>
+
+    <noscript>
+      <div style="min-height:100vh;background:#141518;color:#E8E9EB;font-family:sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;">
+        <div style="max-width:520px;background:#1C1E22;border:1px solid #2C2F35;border-radius:8px;padding:24px;">
+          <strong>AJ139 V2 MC Studio</strong> требует включённый JavaScript и браузер Chrome/Edge (WebHID).
+        </div>
+      </div>
+    </noscript>
+
+    <script>
+      (function () {
+        var el = document.getElementById('boot-fallback');
+        if (!el) return;
+        function showFallback(reason) {
+          var root = document.getElementById('root');
+          if (window.__AJ139_BOOTED__ || (root && root.childElementCount > 0)) return;
+          if (reason) {
+            var p = document.getElementById('boot-reason');
+            if (p) p.textContent = reason;
+          }
+          el.hidden = false;
+          el.style.display = 'flex';
+        }
+        if (window.location.protocol === 'file:') {
+          showFallback();
+        } else {
+          window.setTimeout(function () {
+            showFallback('Модули приложения не загрузились. Убедитесь, что проект запущен через npm run dev или npm start (http://localhost:3000).');
+          }, 3500);
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
