@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AJ139 V2 MC Studio — Конфигуратор и WebHID-драйвер</title>
+    <title>AJ139 V2 MC Studio: конфигуратор и WebHID-драйвер</title>
     <meta
       name="description"
-      content="Локальный WebHID-конфигуратор, карта памяти 65 байт, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC без облака и API."
+      content="Локальный WebHID-конфигуратор, карта 65-байтного отчёта, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC."
     />
     <meta name="theme-color" content="#141518" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -20,17 +20,17 @@
     <!-- OpenGraph & Twitter Cards -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AJ139 V2 MC Studio" />
-    <meta property="og:title" content="AJ139 V2 MC Studio — Конфигуратор и WebHID-драйвер" />
+    <meta property="og:title" content="AJ139 V2 MC Studio: конфигуратор и WebHID-драйвер" />
     <meta
       property="og:description"
-      content="Локальный WebHID-конфигуратор, карта памяти 65 байт, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC."
+      content="Локальный WebHID-конфигуратор, карта 65-байтного отчёта, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC."
     />
     <meta property="og:image" content="/pwa-512x512.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AJ139 V2 MC Studio — Конфигуратор и WebHID-драйвер" />
+    <meta name="twitter:title" content="AJ139 V2 MC Studio: конфигуратор и WebHID-драйвер" />
     <meta
       name="twitter:description"
-      content="Локальный WebHID-конфигуратор, карта памяти 65 байт, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC."
+      content="Локальный WebHID-конфигуратор, карта 65-байтного отчёта, замер отклика и генератор PowerShell-скрипта для мыши AJAZZ AJ139 V2 MC."
     />
     <meta name="twitter:image" content="/pwa-512x512.png" />
 
@@ -72,21 +72,21 @@
           AJ139 V2 MC Studio · Startup Diagnostics
         </div>
         <h1 style="margin:0 0 10px;font-size:20px;font-weight:600;color:#E8E9EB;">
-          Нельзя открыть исходный index.html напрямую с диска (file://)
+          Исходный index.html нельзя открыть напрямую с диска (file://)
         </h1>
         <p id="boot-reason" style="margin:0 0 14px;font-size:14px;color:#B8BCC4;">
-          Браузер не запускает TypeScript/React-модули напрямую через <code>file://</code> и блокирует WebHID вне <code>http://localhost</code> или <code>https://</code>.
+          Браузер не запускает модули TypeScript/React через <code>file://</code> и закрывает доступ к WebHID вне <code>http://localhost</code> или <code>https://</code>.
         </p>
         <div style="background:#0D0E10;border:1px solid #2C2F35;border-radius:6px;padding:14px;margin-bottom:14px;font-size:13px;">
-          <div style="font-weight:600;margin-bottom:8px;color:#E8E9EB;">Как запустить локально (Windows / macOS / Linux):</div>
+          <div style="font-weight:600;margin-bottom:8px;color:#E8E9EB;">Запуск из исходников (Windows / macOS / Linux):</div>
           <ol style="margin:0;padding-left:18px;color:#B8BCC4;">
-            <li style="margin-bottom:6px;">Откройте терминал в папке проекта и установите зависимости: <code style="color:#E8E9EB;">npm install</code></li>
-            <li style="margin-bottom:6px;">Запустите локальный сервер: <code style="color:#E8E9EB;">npm run dev</code></li>
-            <li>Откройте <code style="color:#E5531F;">http://localhost:3000</code> в Chrome или Edge.</li>
+            <li style="margin-bottom:6px;">Для Windows проще сразу запустить готовый <code style="color:#E8E9EB;">AJ139-Studio.bat</code> без установки программ.</li>
+            <li style="margin-bottom:6px;">Или откройте терминал в папке проекта и выполните <code style="color:#E8E9EB;">npm install</code>, затем <code style="color:#E8E9EB;">npm run dev</code>.</li>
+            <li>Перейдите на <code style="color:#E5531F;">http://localhost:3000</code> в Chrome или Edge.</li>
           </ol>
         </div>
         <p style="margin:0;font-size:12px;color:#9398A2;">
-          EN: Opening raw <code>index.html</code> via <code>file://</code> is blocked by browser module/WebHID security rules. Run <code>npm install &amp;&amp; npm run dev</code> (or <code>npm run build &amp;&amp; npm start</code>) and open <code>http://localhost:3000</code> in Chrome/Edge.
+          EN: Browsers block raw <code>index.html</code> over <code>file://</code>. On Windows, run <code>AJ139-Studio.bat</code>, or run <code>npm install &amp;&amp; npm run dev</code> and open <code>http://localhost:3000</code> in Chrome or Edge.
         </p>
       </div>
     </div>

@@ -6,7 +6,7 @@
     --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    /* Clean light hardware console tokens — neutral cool slate, AA >= 4.5:1 */
+    /* Clean light hardware console tokens: neutral cool slate, AA >= 4.5:1 */
     --surface-canvas: #F3F4F6;
     --surface-sidebar: #E8EAEE;
     --surface-panel: #FFFFFF;
@@ -44,7 +44,7 @@
   }
 
   .dark {
-    /* Charcoal hardware studio tokens from mockup — AA >= 4.5:1 */
+    /* Charcoal hardware studio tokens from mockup: AA >= 4.5:1 */
     --surface-canvas: #141518;
     --surface-sidebar: #0D0E10;
     --surface-panel: #1C1E22;

@@ -233,7 +233,7 @@ export class AjazzWebHidClient {
         this.emitLog({
           operation,
           txHex: bytesToHex(report65.slice(0, 16)) + ' …',
-          rxHex: '—',
+          rxHex: '-',
           ok: false,
           durationMs: Math.round(performance.now() - start),
           note: msg,

@@ -18,7 +18,7 @@ export default defineConfig(() => {
           name: 'AJ139 V2 MC Studio',
           short_name: 'AJ139 Studio',
           description:
-            'Unofficial local WebHID configurator, memory map inspector, latency analyzer, and PowerShell driver generator for AJAZZ AJ139 V2 MC.',
+            'Unofficial local WebHID configurator, 65-byte report inspector, latency tester, and PowerShell script generator for AJAZZ AJ139 V2 MC.',
           theme_color: '#141518',
           background_color: '#0D0E10',
           display: 'standalone',
@@ -119,7 +119,7 @@ export default defineConfig(() => {
     server: {
       allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      // Do not modify: file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},

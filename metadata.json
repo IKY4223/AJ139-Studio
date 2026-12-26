@@ -1,6 +1,6 @@
 {
   "name": "AJ139 V2 MC Studio",
-  "description": "Локальный конфигуратор, WebHID-драйвер, анализатор задержек и генератор нативного PowerShell/C# помощника для игровой мыши AJAZZ AJ139 V2 MC (без ИИ и облачных API).",
+  "description": "Локальный WebHID-конфигуратор, замер отклика и генератор PowerShell/C#-скрипта для мыши AJAZZ AJ139 V2 MC.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

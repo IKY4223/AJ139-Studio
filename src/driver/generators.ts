@@ -50,7 +50,7 @@ if ($ApplyWindowsSpeed) {
 .DESCRIPTION
   Работает напрямую через HID (Usage Page 0xFF01, Usage 0x0010, отчёт 65 байт).
   Динамически ищет VID ${vidFilter} / PID 0x2255 без жёсткой привязки к пути экземпляра Windows.
-  Использует безопасную схему записи (исключает слепое копирование байта 55 — заряда батареи).
+  Не копирует байт 55 (заряд батареи) при записи профиля.
   Перед применением закройте официальное приложение AJAZZ 1.2.9, чтобы оно не перезаписало профиль.
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\\aj139-driver.ps1 -Action Read
@@ -331,7 +331,7 @@ export function generateRawInputBenchPs1(): string {
   return `<#
 .SYNOPSIS
   Нативный бенчмарк частоты опроса и пауз Windows Raw Input (WM_INPUT + Stopwatch).
-  Не записывает координаты и нажатия — только временные интервалы ненулевого движения.
+  Координаты и нажатия не записываются, сохраняются только интервалы ненулевого движения.
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\\aj139-raw-bench.ps1 -DurationSec 10 -TargetVid 0xA8A5
 #>

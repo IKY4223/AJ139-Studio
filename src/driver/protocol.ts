@@ -399,13 +399,13 @@ export function describeByteOffset(offset: number): {
       description: 'В обоих проверенных снимках равен 0x00 (11 байт перед scroll_flag). Может относиться к скрытым полям прошивки или выравниванию блока; раскладка клавиш и макросы в этот ответ ReadProfile не входят и хранятся в отдельных командах.',
     };
   }
-  if (offset === 49) return { field: 'scroll_flag', group: 'sensor', description: 'Направление прокрутки колеса (0x00 — стандартное).' };
-  if (offset === 50) return { field: 'LOD', group: 'sensor', description: 'Высота отрыва сенсора: 0x01 = 1 мм, 0x02 = 2 мм, 0xFF = заводское.' };
+  if (offset === 49) return { field: 'scroll_flag', group: 'sensor', description: 'Направление прокрутки колеса (0x00: обычное, 0x01: обратное).' };
+  if (offset === 50) return { field: 'LOD', group: 'sensor', description: 'Высота отрыва сенсора: 0x01 = 1 мм, 0x02 = 2 мм, 0xFF = заводское значение.' };
   if (offset === 51) return { field: 'Флаги сенсора', group: 'sensor', description: 'Битовая маска: 0x01 Ripple Control, 0x10 Angle Snapping, 0x20 Motion Sync.' };
-  if (offset === 52) return { field: 'key_respond (Debounce)', group: 'sensor', description: 'Задержка дребезга кнопок (мс). В исходном снимке 0x00.' };
+  if (offset === 52) return { field: 'key_respond (Debounce)', group: 'sensor', description: 'Задержка отклика кнопок против дребезга (мс). В исходном снимке 0x00.' };
   if (offset === 53) return { field: 'Таймер сна', group: 'rgb', description: 'Время до сна в минутах (0x01=1 мин, 0x0A=10 мин, до 0x3C=60 мин).' };
-  if (offset === 54) return { field: 'highspeed_mode', group: 'reserved', description: 'Имя из веб-кода AJAZZ. На FW 2.2.0 всегда возвращалось 0xFF; фактическое влияние на работу мыши не подтверждено.', caution: true };
-  if (offset === 55) return { field: 'Изменяемый (батарея)', group: 'volatile', description: 'Меняется вместе с зарядом (0x37=55%, 0x3E=62%). Нельзя использовать для проверки записи или как настройку Wake up!', volatile: true, caution: true };
+  if (offset === 54) return { field: 'highspeed_mode', group: 'reserved', description: 'Имя из веб-кода AJAZZ. На FW 2.2.0 всегда возвращалось 0xFF; влияние на мышь не подтверждено.', caution: true };
+  if (offset === 55) return { field: 'Изменяемый (батарея)', group: 'volatile', description: 'Меняется вместе с зарядом (0x37=55%, 0x3E=62%). Не подходит для проверки записи и не отвечает за Wake up.', volatile: true, caution: true };
   if (offset === 56) return { field: 'wakeup_flag', group: 'reserved', description: 'Читалось как 0x00 даже при пустой галочке после перезапуска. Не подтверждает работу пробуждения движением.', caution: true };
   if (offset >= 57 && offset <= 64) {
     return {
@@ -434,7 +434,7 @@ export const REPORT_MEMORY_MAP: ReadonlyArray<{
   { range: '14–25', webhid: '13–24', name: 'Шесть значений DPI (uint16 LE)', status: 'Подтверждено', note: 'Смещение: 14 + 2 × (индекс − 1). Пример: 1600 = 40 06, 3200 = 80 0C.' },
   { range: '26–37', webhid: '25–36', name: 'Резерв после блока DPI (12 байт)', status: 'Резерв', note: 'Нули в обоих снимках. Предположительно для доп. параметров или цветов ступеней (не подтверждено на FW 2.2.0).' },
   { range: '38–48', webhid: '37–47', name: 'Резерв средней области (11 байт)', status: 'Резерв', note: 'Нули в обоих снимках. Назначения кнопок и макросы в этот пакет ReadProfile не входят.' },
-  { range: '49', webhid: '48', name: 'scroll_flag (направление колеса)', status: 'Подтверждено', note: '0x00 — стандартное направление прокрутки.' },
+  { range: '49', webhid: '48', name: 'scroll_flag (направление колеса)', status: 'Подтверждено', note: '0x00: стандартное направление прокрутки.' },
   { range: '50', webhid: '49', name: 'Высота отрыва (LOD)', status: 'Подтверждено', note: '0x01 = 1 мм, 0x02 = 2 мм, 0xFF = заводское исходное значение.' },
   { range: '51', webhid: '50', name: 'Флаги сенсора', status: 'Подтверждено', note: '0x01 Ripple Control, 0x10 Angle Snapping, 0x20 Motion Sync.' },
   { range: '52', webhid: '51', name: 'key_respond (Debounce)', status: 'Подтверждено', note: 'Задержка дребезга кнопок (мс). В обоих снимках 0x00.' },
@@ -600,15 +600,15 @@ export function getBuiltinPresets(): SavedProfilePreset[] {
     {
       id: 'preferred-sensor',
       name: 'Баланс (0x21)',
-      description: 'Эталонный снимок FW 2.2.0: 1600 DPI, 1000 Гц, LOD 2 мм, Ripple + Motion Sync.',
+      description: 'Снимок для FW 2.2.0: 1600 DPI, 1000 Гц, LOD 2 мм, Ripple + Motion Sync.',
       profile: parseProfileReport(hexToBytes(PREFERRED_SENSOR_TEST_HEX)),
       source: 'builtin',
       updatedAt: '2026-12-23',
     },
     {
       id: 'original-backup',
-      name: 'Заводской эталон (ORIGINAL)',
-      description: 'Эталонный заводской снимок: 1600 DPI, 1000 Гц, LOD 0xFF, все 3 обработки (0x31).',
+      name: 'Заводской (ORIGINAL)',
+      description: 'Исходный заводской снимок: 1600 DPI, 1000 Гц, LOD 0xFF, все 3 обработки (0x31).',
       profile: parseProfileReport(hexToBytes(ORIGINAL_SNAPSHOT_HEX)),
       source: 'builtin',
       updatedAt: '2026-12-23',
@@ -616,7 +616,7 @@ export function getBuiltinPresets(): SavedProfilePreset[] {
     {
       id: 'esports-clean',
       name: 'Чистый сенсор (0x00 · 1 мм)',
-      description: 'Минимальная обработка без сглаживания, LOD 1 мм, Debounce 0 мс, сон 1 мин.',
+      description: 'Без сглаживания, LOD 1 мм, Debounce 0 мс, сон 1 мин.',
       profile: {
         ...parseProfileReport(hexToBytes(PREFERRED_SENSOR_TEST_HEX)),
         lod: 0x01,
